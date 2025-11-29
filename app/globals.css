@@ -1,26 +1,78 @@
 @import "tailwindcss";
+@plugin "daisyui";
 
+@theme {
+  --font-heading: "Fredoka", sans-serif;
+  --font-body: "Nunito", sans-serif;
+}
+
+/* 
+  Alask Sorvetes - User Requested Design System 
+  Palette: Pink (#FF007F), Blue (#00BFFF), Purple (#4B0082)
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    /* BRAND COLORS - Premium & Vibrant */
+    /* Primary: Deep Açaí Purple (Sophistication) */
+    --color-primary: #4B0082; 
+    --color-primary-content: #ffffff;
+
+    /* Secondary: Vibrant Pink (Energy/Flavor) */
+    --color-secondary: #FF007F; 
+    --color-secondary-content: #ffffff;
+
+    /* Accent: Fresh Blue (Cooling) */
+    --color-accent: #00BFFF; 
+    --color-accent-content: #ffffff;
+
+    /* Neutral: Dark Gray for text */
+    --color-neutral: #1a1a1a; 
+    --color-neutral-content: #ffffff;
+
+    /* BASE COLORS */
+    --color-base-100: #ffffff; /* Clean White */
+    --color-base-200: #f8f5f9; /* Very light purple tint */
+    --color-base-300: #f3e8f5; /* Light purple tint */
+    --color-base-content: #1f2937;
+
+    /* SEMANTIC COLORS */
+    --color-info: #00BFFF;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+
+    /* UI TOKENS */
+    --radius-box: 1rem; /* Modern, slightly tighter curves */
+    --radius-btn: 0.5rem; /* Professional buttons */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* PREMIUM DARK MODE (Deep Açaí Theme) */
+:root:has(.theme-controller:checked), [data-theme='dark'] {
+    --color-base-100: #1a0b2e; /* Deep Purple Background */
+    --color-base-200: #130722; /* Darker Depth */
+    --color-base-300: #0d0418; /* Deepest */
+    --color-base-content: #f3e8f5; /* Light Lavender Text */
+    
+    --color-neutral: #f3e8f5;
+    --color-neutral-content: #1a0b2e;
+    
+    /* Make accents pop more on dark */
+    --color-primary: #bd5eff; /* Lighter Purple for contrast */
+    --color-secondary: #ff4da6; /* Lighter Pink */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply antialiased bg-base-100 text-base-content font-body transition-colors duration-500 ease-in-out;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading;
+}
+
+/* Glassmorphism Utilities - Adaptive */
+.glass-card {
+    @apply bg-white/80 dark:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl;
+}
+
+.text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
 }
